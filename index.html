@@ -81,7 +81,7 @@ textarea{min-height:90px}
 <script>
 /* ============ CONFIGURAÇÃO ============ */
 const NUMERO_WHATSAPP = '258820657379'; // SEU NÚMERO COM CÓDIGO +258, sem o "+"
-const VAPID_PUBLIC = 'BCfBke6w3KT7tpplbqoRVeFrqQNeU-xK3dJqCrQKZ8j3De6v7iItrUv818lCU5ifnhnVnC5z4Le56B9hjzvMg74';
+const NTFY_TOPICO = 'matola-f68kt3ww95k70tgvzlh3';
 const CATEGORIAS = ['Destaques','Novidades','Promoções','Outros'];
 const SEMENTE = [
   {id:'p1',nome:'Fortalecedor de Mão e Antebraço',categoria:'Destaques',descricao:'Resistência ajustável de 5 a 60 kg, com contador de repetições. Fortalece mãos, punhos e antebraços.',preco:470,imagem:'',disponivel:true}
@@ -266,10 +266,11 @@ function textoNotificacao(p){
 }
 
 function notificarDono(p){
-  fetch('/api/notificar', {method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({titulo:'Pedido aprovado ' + p.numero, numero:p.numero, corpo:textoNotificacao(p), pedido:p})})
-  .then(r => { if(!r.ok) throw new Error(); })
-  .catch(() => { const a = document.getElementById('avisoNotif'); if(a) a.textContent = 'Pedido guardado, mas a notificação não foi enviada. Avise o dono pelo telefone.'; });
+  fetch('https://ntfy.sh/' + NTFY_TOPICO, {
+    method: 'POST',
+    headers: {'Title': 'Pedido aprovado ' + p.numero, 'Priority': 'high', 'Tags': 'shopping_bags'},
+    body: textoNotificacao(p)
+  }).catch(() => {});
 }
 
 function textoPedido(p){
@@ -285,7 +286,6 @@ function renderConfirmacao(p, guardado){
     <h2>Pedido ${p.numero}</h2>
     <p>Recebemos o seu pedido. Entraremos em contacto pelo número indicado para confirmar.</p>
     ${guardado ? '' : '<p class="erro">Atenção: não foi possível guardar o pedido neste aparelho (memória cheia).</p>'}
-    <p class="erro" id="avisoNotif"></p>
     <div class="sepp"></div>
     <div style="text-align:left">
       ${p.itens.map(i => `<div class="linha"><div class="info">${i.q}x ${esc(i.nome)}</div><div>${fmt(i.preco * i.q)}</div></div>`).join('')}
@@ -379,7 +379,7 @@ acoes['adm-tab'] = b => { if(b.dataset.t !== 'vendas') sessionStorage.removeItem
 
 function listaProdutos(){
   $('#admConteudo').innerHTML = `
-  <button class="btn sec" style="width:100%;margin-bottom:10px" data-act="adm-push">Ativar notificações neste telemóvel</button><div class="pequeno" id="pushInfo" style="margin-bottom:12px;word-break:break-all"></div><button class="btn" style="width:100%;margin-bottom:14px" data-act="adm-novo">+ Adicionar produto</button>
+  <button class="btn" style="width:100%;margin-bottom:14px" data-act="adm-novo">+ Adicionar produto</button>
   ${db.produtos.map(p => `
     <div class="linhaAdm">
       <div class="miniatura">${p.imagem ? `<img src="${p.imagem}" alt="">` : 'M'}</div>
@@ -396,22 +396,6 @@ function listaProdutos(){
 
 acoes['adm-foto'] = () => $('#p_foto').click();
 
-acoes['adm-push'] = async () => {
-  const out = $('#pushInfo');
-  try{
-    if(!('serviceWorker' in navigator) || !('PushManager' in window)){ out.textContent = 'Este navegador não suporta notificações. Use o Chrome.'; return; }
-    const perm = await Notification.requestPermission();
-    if(perm !== 'granted'){ out.textContent = 'Permissão negada. Autorize as notificações nas definições do navegador.'; return; }
-    const reg = await navigator.serviceWorker.register('/sw.js');
-    await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey: chaveBytes(VAPID_PUBLIC)});
-    out.textContent = 'Copie este texto. No Vercel, crie uma variável com nome SUBSCRICAO_1 (ou _2, _3, _4 para cada pessoa) e cole-o: ' + JSON.stringify(sub);
-  }catch(e){ out.textContent = 'Erro: ' + e.message; }
-};
-function chaveBytes(s){
-  const b = (s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g,'+').replace(/_/g,'/');
-  return Uint8Array.from(atob(b), c => c.charCodeAt(0));
-}
 acoes['adm-novo'] = () => formProduto(null);
 acoes['adm-editar'] = b => formProduto(b.dataset.id);
 acoes['adm-cancelar'] = () => { adminTab = 'produtos'; renderPainel(); };
