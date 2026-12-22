@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crestorder</title>
+<meta name="claude:search" content="Site de pedidos para a Crestorder, loja em Moçambique, com catálogo de produtos, pedido por WhatsApp e área de gestão protegida por senha. Cores preto, roxo e creme.">
+<style>
+:root{--preto:#000;--roxo:#3D0C5E;--roxo2:#B57BFF;--creme:#F5EBD3;--linha:#2E1A3D}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--preto)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--creme);min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+header{position:sticky;top:0;z-index:20;background:var(--preto);border-bottom:1px solid var(--roxo);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;min-height:60px}
+header .sp{flex:1}
+.logo{width:40px;height:40px;border:2px solid var(--roxo2);border-radius:8px;display:grid;place-items:center;font:700 20px Georgia,serif;color:var(--creme);background:var(--roxo);flex:none}
+.nome{font:600 16px Georgia,serif;letter-spacing:.5px;color:var(--creme)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--roxo);color:var(--creme);font:600 16px system-ui;cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--preto);color:var(--creme);border:1px solid var(--roxo)}
+.btn.perigo{background:#2a0a3d;color:var(--creme);border:1px solid var(--roxo2)}
+.btn.peq{min-height:38px;font-size:14px;padding:0 12px}
+main{padding:16px;max-width:1100px;margin:auto}
+h2{font:600 22px Georgia,serif;margin:8px 0 12px;color:var(--creme)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--roxo);background:var(--preto);color:var(--creme);font:14px system-ui;cursor:pointer}
+.chip.on{background:var(--roxo);color:var(--creme)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--preto);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.foto{aspect-ratio:4/3;background:#14001f;display:grid;place-items:center;color:var(--roxo2);font:600 36px Georgia,serif}
+.foto img{width:100%;height:100%;object-fit:cover}
+.corpo{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:12px;color:var(--roxo2);text-transform:uppercase;letter-spacing:.8px}
+.desc{font-size:14px;opacity:.8;margin:0;flex:1}
+.preco{font-weight:700;font-size:17px}
+.esgotado{color:var(--roxo2);font-size:13px;font-weight:600}
+.box{background:var(--preto);border:1px solid var(--linha);border-radius:14px;padding:16px;margin-top:20px}
+.linha{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.linha:last-child{border:0}
+.linha .info{flex:1;font-size:15px}
+.qt{display:flex;align-items:center;gap:6px}
+.qt button{width:40px;height:40px;border-radius:8px;border:1px solid var(--roxo);background:var(--preto);color:var(--creme);font-size:18px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font:700 18px system-ui;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--roxo);border-radius:10px;font:16px system-ui;background:var(--preto);color:var(--creme)}
+textarea{min-height:90px}
+.erro{color:var(--roxo2);font-size:13px;margin-top:4px}
+.campo.invalido input,.campo.invalido textarea,.campo.invalido select{border-color:var(--roxo2)}
+.msg{padding:12px;border-radius:10px;background:var(--preto);border:1px solid var(--roxo);font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal .caixa{background:var(--preto);border:1px solid var(--roxo);border-radius:14px;padding:20px;max-width:360px;width:100%}
+.modal .acoes{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pre{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#14001f;margin-top:8px}
+.linhaAdm{display:flex;gap:12px;align-items:center;background:var(--preto);border:1px solid var(--linha);border-radius:12px;padding:10px;margin-bottom:10px}
+.miniatura{width:64px;height:64px;border-radius:8px;overflow:hidden;background:#14001f;flex:none;display:grid;place-items:center;color:var(--roxo2);font:600 20px Georgia,serif}
+.miniatura img{width:100%;height:100%;object-fit:cover}
+.flex{display:flex;gap:8px;flex-wrap:wrap}
+.pequeno{font-size:13px;opacity:.75}
+.sepp{height:1px;background:var(--linha);margin:14px 0}
+.ok{color:var(--roxo2)}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" id="logoM" alt="Crest Order" style="object-fit:cover;padding:0;border-radius:50%;display:block" src="data:image/jpeg;base64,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">
+  <div class="nome">Crestorder</div>
+  <div class="sp"></div>
+  <button class="btn peq" id="btnPedido">Fazer pedido</button>
+</header>
+<main id="app"></main>
+<div class="modal" id="modal" hidden>
+  <div class="caixa">
+    <p id="modalTexto" style="margin:0;font-size:16px"></p>
+    <div class="acoes">
+      <button class="btn sec peq" id="modalNao">Cancelar</button>
+      <button class="btn perigo peq" id="modalSim">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ CONFIGURAÇÃO ============ */
+const NUMERO_WHATSAPP = '258820657379'; // SEU NÚMERO COM CÓDIGO +258, sem o "+"
+const NTFY_TOPICO = 'matola-f68kt3ww95k70tgvzlh3';
+const CATEGORIAS = ['Destaques','Novidades','Promoções','Outros'];
+const SEMENTE = [
+  {id:'p1',nome:'Fortalecedor de Mão e Antebraço',categoria:'Destaques',descricao:'Resistência ajustável de 5 a 60 kg, com contador de repetições. Fortalece mãos, punhos e antebraços.',preco:470,imagem:'',disponivel:true}
+];
+
+/* ============ ESTADO ============ */
+function carregar(){
+  try{ const d = JSON.parse(localStorage.getItem('mhc_db')); if(d && d.produtos) return d; }catch(e){}
+  return {produtos:SEMENTE, pedidos:[], seq:0};
+}
+let db = carregar();
+function salvar(){
+  try{ localStorage.setItem('mhc_db', JSON.stringify(db)); return true; }
+  catch(e){ return false; }
+}
+const SENHA_HASH = '31dbb545f0515a8baee6d7d364bbc2204c0df238776a4e69e5be87417240ea47';
+const TENTATIVAS_MAX = 3;
+const BLOQUEIO_MIN = 15;
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const LOGO_SRC = document.getElementById('logoM').src;
+const acoes = {};
+let carrinho = {};
+let filtro = 'Todos';
+let adminTab = 'produtos';
+let imagemEdicao = '';
+let simCb = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' MZN';
+const intl = t => { const d = t.replace(/\D/g,''); return d.startsWith('258') ? d : '258' + d; };
+
+function mostrarErros(erros){
+  document.querySelectorAll('.campo').forEach(c => {
+    const e = erros[c.dataset.c] || '';
+    c.classList.toggle('invalido', !!e);
+    c.querySelector('.erro').textContent = e;
+  });
+}
+function erroGeral(m){
+  const el = $('#erroGeral'); if(!el) return;
+  el.textContent = m;
+  if(!m){ el.style.cssText = ''; return; }
+  el.style.cssText = 'background:#3D0C5E;color:#F5EBD3;padding:12px;border-radius:10px;font-size:15px;margin-top:12px;border:1px solid #B57BFF';
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ============ ROTAS E EVENTOS ============ */
+function route(){
+  $('#btnPedido').hidden = location.hash === '#/admin';
+  if(location.hash === '#/admin') return renderAdmin();
+  renderLoja();
+}
+addEventListener('hashchange', route);
+$('#btnPedido').onclick = () => { const el = $('#pedido'); if(el) el.scrollIntoView({behavior:'smooth'}); };
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if(b && acoes[b.dataset.act]) acoes[b.dataset.act](b);
+});
+app.addEventListener('change', e => {
+  if(e.target.dataset.chg === 'estado'){
+    const p = db.pedidos.find(x => x.numero === e.target.dataset.id);
+    if(p){ p.estado = e.target.value; salvar(); renderPainel(); }
+  }
+});
+function confirmar(texto, cb){ $('#modalTexto').textContent = texto; simCb = cb; $('#modal').hidden = false; }
+$('#modalNao').onclick = () => { $('#modal').hidden = true; };
+$('#modalSim').onclick = () => { $('#modal').hidden = true; if(simCb) simCb(); };
+
+/* ============ LOJA ============ */
+function renderLoja(){
+  app.innerHTML = `
+  <h2>Catálogo</h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid" style="margin-top:8px"></div>
+  <section class="box" id="pedido">
+    <h2>O seu pedido</h2>
+    <div id="carrinho"></div>
+    <div class="sepp"></div>
+    <h2 style="font-size:18px">Os seus dados</h2>
+    <div class="campo" data-c="nome"><label>Nome completo *</label><input id="f_nome" autocomplete="name"><div class="erro"></div></div>
+    <div class="campo" data-c="telefone"><label>Telefone / WhatsApp *</label><input id="f_telefone" type="tel" inputmode="tel" placeholder="ex.: 84 123 4567"><div class="erro"></div></div>
+    <div class="campo" data-c="local"><label>Bairro / cidade e ponto de referência *</label><input id="f_local" placeholder="ex.: Polana, perto da farmácia"><div class="erro"></div></div>
+    <div class="campo" data-c="obs"><label>Observações (cor, tamanho, medidas, prazo desejado)</label><textarea id="f_obs"></textarea><div class="erro"></div></div>
+    <div class="erro" id="erroGeral"></div>
+    <button class="btn" style="width:100%;margin-top:12px" data-act="enviar">Enviar pedido</button>
+  </section>`;
+  renderChips(); renderCatalogo(); renderCarrinho();
+}
+
+function renderChips(){
+  $('#chips').innerHTML = ['Todos', ...CATEGORIAS].map(c =>
+    `<button class="chip ${c===filtro?'on':''}" data-act="filtro" data-cat="${c}">${c}</button>`).join('');
+}
+function renderCatalogo(){
+  const lista = db.produtos.filter(p => filtro === 'Todos' || p.categoria === filtro);
+  $('#grid').innerHTML = lista.length ? lista.map(p => `
+    <article class="card">
+      <div class="foto">${p.imagem ? `<img src="${p.imagem}" alt="${esc(p.nome)}">` : `<img src="${LOGO_SRC}" alt="" style="width:100%;height:100%;object-fit:cover">`}</div>
+      <div class="corpo">
+        <div class="cat">${esc(p.categoria)}</div>
+        <strong>${esc(p.nome)}</strong>
+        <p class="desc">${esc(p.descricao)}</p>
+        <div class="preco">${fmt(p.preco)}</div>
+        ${p.disponivel
+          ? `<button class="btn" data-act="add" data-id="${p.id}">Adicionar ao pedido</button>`
+          : `<div class="esgotado">Indisponível de momento</div>`}
+      </div>
+    </article>`).join('')
+    : '<p class="pequeno">Não há produtos nesta categoria.</p>';
+}
+function itensCarrinho(){
+  return Object.entries(carrinho)
+    .map(([id,q]) => ({p: db.produtos.find(x => x.id === id), q}))
+    .filter(x => x.p && x.p.disponivel && x.q > 0);
+}
+function renderCarrinho(){
+  const itens = itensCarrinho();
+  if(!itens.length){
+    $('#carrinho').innerHTML = '<p class="pequeno">Ainda não escolheu nenhum produto. Toque em "Adicionar ao pedido".</p>';
+    return;
+  }
+  const total = itens.reduce((s,x) => s + x.p.preco * x.q, 0);
+  $('#carrinho').innerHTML = itens.map(({p,q}) => `
+    <div class="linha">
+      <div class="info"><strong>${esc(p.nome)}</strong><div class="pequeno">${fmt(p.preco)} cada</div></div>
+      <div class="qt">
+        <button data-act="menos" data-id="${p.id}" aria-label="Diminuir">−</button>
+        <span style="min-width:24px;text-align:center">${q}</span>
+        <button data-act="mais" data-id="${p.id}" aria-label="Aumentar">+</button>
+      </div>
+      <button class="btn sec peq" data-act="remover" data-id="${p.id}">Remover</button>
+    </div>`).join('') +
+    `<div class="total"><span>Total estimado</span><span>${fmt(total)}</span></div>
+     <p class="pequeno">O total final será confirmado por telefone.</p>`;
+}
+
+acoes.filtro = b => { filtro = b.dataset.cat; renderChips(); renderCatalogo(); };
+acoes.add = b => { carrinho[b.dataset.id] = (carrinho[b.dataset.id] || 0) + 1; renderCarrinho(); };
+acoes.mais = b => { carrinho[b.dataset.id]++; renderCarrinho(); };
+acoes.menos = b => { carrinho[b.dataset.id]--; if(carrinho[b.dataset.id] <= 0) delete carrinho[b.dataset.id]; renderCarrinho(); };
+acoes.remover = b => { delete carrinho[b.dataset.id]; renderCarrinho(); };
+acoes.voltar = () => renderLoja();
+acoes.enviar = () => enviarPedido();
+
+function validarPedido(){
+  const nome = $('#f_nome').value.trim();
+  const tel = $('#f_telefone').value.replace(/[\s\-()]/g,'');
+  const local = $('#f_local').value.trim();
+  const obs = $('#f_obs').value.trim();
+  const erros = {};
+  if(nome.length < 3) erros.nome = 'Escreva o seu nome completo (mínimo 3 letras).';
+  if(!tel) erros.telefone = 'Indique o número de telefone ou WhatsApp.';
+  else if(!/^(\+?258)?8[2-7]\d{7}$/.test(tel)) erros.telefone = 'Número inválido. Ex.: 84 123 4567 (9 dígitos, começa por 82 a 87).';
+  if(local.length < 3) erros.local = 'Indique o bairro ou cidade e um ponto de referência.';
+  if(obs.length > 500) erros.obs = 'Máximo de 500 caracteres.';
+  return {erros, dados:{nome, telefone:tel, local, obs}};
+}
+
+function enviarPedido(){
+  const {erros, dados} = validarPedido();
+  const itens = itensCarrinho();
+  mostrarErros(erros);
+  if(!itens.length){ erroGeral('Escolha pelo menos um produto antes de enviar.'); return; }
+  if(Object.keys(erros).length){ erroGeral('Corrija os campos assinalados.'); return; }
+  erroGeral('');
+  db.seq++;
+  const numero = 'MHC-' + String(db.seq).padStart(4,'0');
+  const total = itens.reduce((s,x) => s + x.p.preco * x.q, 0);
+  const pedido = {numero, data:new Date().toISOString(), cliente:dados,
+    itens:itens.map(x => ({nome:x.p.nome, preco:x.p.preco, q:x.q})), total, estado:'Novo'};
+  db.pedidos.unshift(pedido);
+  const guardado = salvar();
+  notificarDono(pedido);
+  carrinho = {};
+  renderConfirmacao(pedido, guardado);
+}
+
+function textoNotificacao(p){
+  const linhas = p.itens.map(i => `${i.q}x ${i.nome} — ${fmt(i.preco * i.q)}`).join('\n');
+  return `Pedido aprovado\n${fmt(p.total)}\n${p.numero}\n\nNome: ${p.cliente.nome}\nTelefone: ${p.cliente.telefone}\nBairro/Ref.: ${p.cliente.local}\nObservações: ${p.cliente.obs || '—'}\n\nItens:\n${linhas}`;
+}
+
+function notificarDono(p){
+  fetch('https://ntfy.sh/' + NTFY_TOPICO, {
+    method: 'POST',
+    headers: {'Title': 'Pedido aprovado ' + p.numero, 'Priority': 'high', 'Tags': 'shopping_bags'},
+    body: textoNotificacao(p)
+  }).catch(() => {});
+}
+
+function textoPedido(p){
+  const linhas = p.itens.map(i => `• ${i.q}x ${i.nome} — ${fmt(i.preco * i.q)}`).join('\n');
+  return `Olá! Fiz um pedido na Crestorder.\n\nPedido: ${p.numero}\nNome: ${p.cliente.nome}\nTelefone: ${p.cliente.telefone}\nBairro/Ref.: ${p.cliente.local}\nObservações: ${p.cliente.obs || '—'}\n\nItens:\n${linhas}\n\nTotal estimado: ${fmt(p.total)}`;
+}
+
+function renderConfirmacao(p, guardado){
+  const wa = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(textoPedido(p))}`;
+  app.innerHTML = `
+  <section class="box" style="text-align:center">
+    <div class="logo" style="margin:0 auto 10px">✓</div>
+    <h2>Pedido ${p.numero}</h2>
+    <p>Recebemos o seu pedido. Entraremos em contacto pelo número indicado para confirmar.</p>
+    ${guardado ? '' : '<p class="erro">Atenção: não foi possível guardar o pedido neste aparelho (memória cheia).</p>'}
+    <div class="sepp"></div>
+    <div style="text-align:left">
+      ${p.itens.map(i => `<div class="linha"><div class="info">${i.q}x ${esc(i.nome)}</div><div>${fmt(i.preco * i.q)}</div></div>`).join('')}
+      <div class="total"><span>Total estimado</span><span>${fmt(p.total)}</span></div>
+    </div>
+    <div class="flex" style="justify-content:center;margin-top:12px">
+      
+      <button class="btn sec" data-act="voltar">Voltar à loja</button>
+    </div>
+  </section>`;
+  window.scrollTo(0,0);
+}
+
+/* ============ ADMIN: ACESSO ============ */
+async function sha(t){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+function renderAdmin(){
+
+  if(sessionStorage.getItem('mhc_adm') !== '1') return telaLogin();
+  renderPainel();
+}
+function telaSetup(){
+  app.innerHTML = `<section class="box" style="max-width:420px;margin:20px auto">
+    <h2>Definir senha de administração</h2>
+    <p class="pequeno">Primeiro acesso: escolha uma senha com pelo menos 6 caracteres.</p>
+    <div class="campo" data-c="senha"><label>Senha</label><input type="password" id="senha" autocomplete="new-password"><div class="erro"></div></div>
+    <div class="campo" data-c="senha2"><label>Repita a senha</label><input type="password" id="senha2" autocomplete="new-password"><div class="erro"></div></div>
+    <button class="btn" style="width:100%;margin-top:14px" data-act="adm-setup">Guardar senha</button>
+    <div class="erro" id="erroGeral"></div></section>`;
+}
+function telaLogin(){
+  app.innerHTML = `<section class="box" style="max-width:420px;margin:20px auto">
+    <h2>Entrar na gestão</h2>
+    <div class="campo" data-c="senha"><label>Senha</label><input type="password" id="senha" autocomplete="current-password"><div class="erro"></div></div>
+    <button class="btn" style="width:100%;margin-top:14px" data-act="adm-login">Entrar</button>
+    <div class="erro" id="erroGeral"></div></section>`;
+}
+acoes['adm-setup'] = async () => {
+  const a = $('#senha').value, b = $('#senha2').value, erros = {};
+  if(a.length < 6) erros.senha = 'A senha deve ter pelo menos 6 caracteres.';
+  if(a !== b) erros.senha2 = 'As senhas não coincidem.';
+  mostrarErros(erros);
+  if(Object.keys(erros).length) return;
+  localStorage.setItem(HASH_KEY, await sha(a));
+  sessionStorage.setItem('mhc_adm', '1');
+  renderPainel();
+};
+acoes['adm-login'] = async () => {
+  const agora = Date.now();
+  let t = JSON.parse(localStorage.getItem('mhc_tent') || '{"n":0,"ate":0}');
+  if(t.ate > agora){
+    const min = Math.ceil((t.ate - agora) / 60000);
+    return mostrarErros({senha:`Demasiadas tentativas. Tente de novo em ${min} min.`});
+  }
+  if(await sha($('#senha').value) === SENHA_HASH){
+    localStorage.removeItem('mhc_tent');
+    sessionStorage.setItem('mhc_adm', '1');
+    return renderPainel();
+  }
+  t.n++;
+  if(t.n >= TENTATIVAS_MAX){ t = {n:0, ate: agora + BLOQUEIO_MIN * 60000}; }
+  localStorage.setItem('mhc_tent', JSON.stringify(t));
+  mostrarErros({senha: t.ate > agora ? `Tentativas esgotadas. Aguarde ${BLOQUEIO_MIN} minutos.` : 'Senha incorreta.'});
+};
+acoes['adm-sair'] = () => {
+  sessionStorage.removeItem('mhc_adm');
+  sessionStorage.removeItem('mhc_vendas_ok');
+  history.replaceState(null, '', location.pathname);
+  route();
+};
+
+/* ============ ADMIN: PAINEL ============ */
+function renderPainel(){
+  const novos = db.pedidos.filter(p => p.estado === 'Novo').length;
+  app.innerHTML = `
+  <div class="flex" style="justify-content:space-between;align-items:center;margin:8px 0">
+    <h2 style="margin:0">Gestão</h2>
+    <button class="btn sec peq" data-act="adm-sair">Sair</button>
+  </div>
+  <div class="tabs">
+    <button class="chip ${adminTab==='produtos'?'on':''}" data-act="adm-tab" data-t="produtos">Produtos</button>
+    <button class="chip ${adminTab==='pedidos'?'on':''}" data-act="adm-tab" data-t="pedidos">Pedidos (${novos} novos)</button>
+    
+  </div>
+  <div id="admConteudo"></div>`;
+  ({produtos:listaProdutos, pedidos:listaPedidos, vendas:listaVendas, senha:formSenha})[adminTab]();
+}
+acoes['adm-tab'] = b => { if(b.dataset.t !== 'vendas') sessionStorage.removeItem('mhc_vendas_ok'); adminTab = b.dataset.t; renderPainel(); };
+
+function listaProdutos(){
+  $('#admConteudo').innerHTML = `
+  <button class="btn" style="width:100%;margin-bottom:14px" data-act="adm-novo">+ Adicionar produto</button>
+  ${db.produtos.map(p => `
+    <div class="linhaAdm">
+      <div class="miniatura">${p.imagem ? `<img src="${p.imagem}" alt="">` : `<img src="${LOGO_SRC}" alt="" style="width:100%;height:100%;object-fit:cover">`}</div>
+      <div style="flex:1;min-width:0">
+        <strong>${esc(p.nome)}</strong>
+        <div class="pequeno">${esc(p.categoria)} · ${fmt(p.preco)} · ${p.disponivel ? '<span class="ok">Disponível</span>' : 'Indisponível'}</div>
+        <div class="flex" style="margin-top:6px">
+          <button class="btn sec peq" data-act="adm-editar" data-id="${p.id}">Editar</button>
+          <button class="btn perigo peq" data-act="adm-remover" data-id="${p.id}">Remover</button>
+        </div>
+      </div>
+    </div>`).join('') || '<p class="pequeno">Ainda não há produtos.</p>'}`;
+}
+
+acoes['adm-foto'] = () => $('#p_foto').click();
+
+acoes['adm-novo'] = () => formProduto(null);
+acoes['adm-editar'] = b => formProduto(b.dataset.id);
+acoes['adm-cancelar'] = () => { adminTab = 'produtos'; renderPainel(); };
+acoes['adm-remover'] = b => confirmar('Tem a certeza que quer remover este produto?', () => {
+  db.produtos = db.produtos.filter(x => x.id !== b.dataset.id);
+  delete carrinho[b.dataset.id];
+  salvar(); renderPainel();
+});
+
+function formProduto(id){
+  const p = id ? db.produtos.find(x => x.id === id)
+    : {nome:'', categoria:'Destaques', descricao:'', preco:'', disponivel:true, imagem:''};
+  imagemEdicao = p.imagem || '';
+  $('#admConteudo').innerHTML = `
+  <section class="box" style="margin-top:0">
+    <h2>${id ? 'Editar produto' : 'Novo produto'}</h2>
+    <div class="campo" data-c="nome"><label>Nome do produto *</label><input id="p_nome" value="${esc(p.nome)}"><div class="erro"></div></div>
+    <div class="campo" data-c="categoria"><label>Categoria</label>
+      <select id="p_cat">${CATEGORIAS.map(c => `<option ${c===p.categoria?'selected':''}>${c}</option>`).join('')}</select><div class="erro"></div></div>
+    <div class="campo" data-c="descricao"><label>Descrição curta (máx. 200 caracteres)</label><textarea id="p_desc" maxlength="200">${esc(p.descricao)}</textarea><div class="erro"></div></div>
+    <div class="campo" data-c="preco"><label>Preço em MZN *</label><input id="p_preco" inputmode="numeric" value="${p.preco}"><div class="erro"></div></div>
+    <div class="campo" data-c="disponivel"><label>Disponível?</label>
+      <select id="p_disp"><option value="sim" ${p.disponivel?'selected':''}>Sim</option><option value="nao" ${!p.disponivel?'selected':''}>Não</option></select><div class="erro"></div></div>
+    <div class="campo" data-c="imagem"><label>Foto (JPG, PNG ou WEBP, máx. 5 MB)</label>
+      <input type="file" id="p_foto" accept="image/jpeg,image/png,image/webp" style="display:none"><button type="button" class="btn sec" data-act="adm-foto" style="width:100%">Escolher foto</button>
+      <img id="prev" class="pre" alt="" src="${imagemEdicao}" style="display:${imagemEdicao?'block':'none'}">
+      <div class="erro"></div></div>
+    <div class="flex" style="margin-top:16px">
+      <button class="btn" style="flex:1" data-act="adm-guardar" data-id="${id||''}">Guardar produto</button>
+      <button class="btn sec" style="flex:1" data-act="adm-cancelar">Cancelar</button>
+    </div>
+    <div class="erro" id="erroGeral"></div>
+  </section>`;
+  $('#p_foto').addEventListener('change', e => lerFoto(e.target));
+}
+
+function lerFoto(input){
+  const f = input.files[0]; if(!f) return;
+  const erroImg = m => { document.querySelector('.campo[data-c=imagem] .erro').textContent = m; input.value = ''; };
+  if(!['image/jpeg','image/png','image/webp'].includes(f.type)) return erroImg('Formato não aceite. Use JPG, PNG ou WEBP.');
+  if(f.size > 5*1024*1024) return erroImg('A foto é demasiado grande (máximo 5 MB).');
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      imagemEdicao = c.toDataURL('image/jpeg', 0.85);
+      const pv = $('#prev'); pv.src = imagemEdicao; pv.style.display = 'block';
+      document.querySelector('.campo[data-c=imagem] .erro').textContent = '';
+    };
+    img.onerror = () => erroImg('Não foi possível ler esta imagem.');
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+
+acoes['adm-guardar'] = b => {
+  const nome = $('#p_nome').value.trim();
+  const desc = $('#p_desc').value.trim();
+  const precoTxt = $('#p_preco').value.trim().replace(/\s/g,'');
+  const erros = {};
+  if(nome.length < 2) erros.nome = 'Indique o nome do produto (mínimo 2 caracteres).';
+  if(desc.length > 200) erros.descricao = 'A descrição não pode ter mais de 200 caracteres.';
+  if(!/^\d+(\.\d{1,2})?$/.test(precoTxt) || Number(precoTxt) <= 0) erros.preco = 'Indique um preço válido em MZN: apenas números, maior que zero.';
+  mostrarErros(erros);
+  if(Object.keys(erros).length) return;
+  const dados = {nome, categoria:$('#p_cat').value, descricao:desc, preco:Number(precoTxt),
+    disponivel:$('#p_disp').value === 'sim', imagem:imagemEdicao};
+  if(b.dataset.id) Object.assign(db.produtos.find(x => x.id === b.dataset.id), dados);
+  else db.produtos.push({id:'p' + Date.now(), ...dados});
+  if(!salvar()){ erroGeral('Sem espaço para guardar. Use fotos mais pequenas ou remova produtos antigos.'); return; }
+  adminTab = 'produtos'; renderPainel();
+};
+
+const VENDAS_HTML = "<!DOCTYPE html>\n<html lang=\"pt-MZ\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>My Sales Private<\/title>\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<style>\n:root{\n  --fundo:#F7F1E3;--card:#FFFBF2;--card2:#F3ECDB;--borda:#E3D9C4;\n  --texto:#141414;--suave:#6d6a63;--ciano:#3D0C5E;--ciano2:#6A1B9A;\n  --verde:#15803d;--vermelho:#b91c1c;\n}\n*{box-sizing:border-box}\nhtml,body{margin:0}\nbody{\n  min-height:100vh;background:var(--fundo);color:var(--texto);\n  font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color-scheme:light;\n  padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));\n}\n.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}\n@media (max-width:900px){.wrap{grid-template-columns:1fr}}\n\n/* Cabeçalho */\n.topo{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}\n.marca{display:flex;align-items:center;gap:12px}\n.logo{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#1e293b,#0c4a6e);border:1px solid #155e75;font:700 18px Georgia,serif;color:var(--ciano2)}\nh1{font:600 20px system-ui;margin:0;letter-spacing:-.2px}\n.sub{font-size:12px;color:var(--suave);margin-top:2px}\n.direita{display:flex;align-items:center;gap:10px;flex-wrap:wrap}\n.periodo{font-size:13px;color:var(--texto);padding:8px 14px;border-radius:10px;border:1px solid var(--borda);background:var(--card)}\n.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ciano2);padding:7px 12px;border-radius:999px;background:rgba(61,12,94,.08);border:1px solid rgba(61,12,94,.25)}\n.live .ponto{width:8px;height:8px;border-radius:50%;background:var(--ciano);animation:pulso 1.8s infinite}\n.live.off{color:var(--suave);background:transparent;border-color:var(--borda)}\n.live.off .ponto{background:var(--suave);animation:none}\n@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(61,12,94,.6)}70%{box-shadow:0 0 0 9px rgba(61,12,94,0)}100%{box-shadow:0 0 0 0 rgba(61,12,94,0)}}\n\n/* Coluna principal */\n.principal{display:flex;flex-direction:column;gap:16px;min-width:0}\n.cartao{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:18px}\n.manchete{font:600 22px Georgia,serif;letter-spacing:-.2px;line-height:1.3;margin:0}\n.manchete b{color:var(--ciano2);font-weight:700}\n.metricas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--borda);border-radius:14px;overflow:hidden;background:var(--card2)}\n@media (max-width:700px){.metricas{grid-template-columns:repeat(2,minmax(0,1fr))}}\n.metrica{padding:14px 16px;border-right:1px solid var(--borda)}\n.metrica:last-child{border-right:0}\n@media (max-width:700px){.metrica:nth-child(2){border-right:0}.metrica:nth-child(-n+2){border-bottom:1px solid var(--borda)}}\n.rot{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--suave)}\n.val{font:700 22px system-ui;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}\n.val.ciano{color:var(--ciano2)}.val.verde{color:var(--verde)}.val.vermelho{color:var(--vermelho)}\n.nota{font-size:12px;color:var(--suave);margin-top:4px}\n.cabeca{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}\n.cabeca h2{font:600 15px system-ui;margin:0}\n.cabeca small{font-size:12px;color:var(--suave)}\nsvg{width:100%;height:auto;display:block}\n.grade{stroke:#E3D9C4;stroke-width:1}\n.eixo{fill:var(--suave);font:10px system-ui}\n\n/* Coluna lateral */\n.lateral{display:flex;flex-direction:column;gap:16px;min-width:0}\n.tempo .gigante{font:700 44px system-ui;letter-spacing:-1px;margin:8px 0 2px;font-variant-numeric:tabular-nums}\n.tempo .legenda{font-size:12px;color:var(--suave)}\n.separador{height:1px;background:var(--borda);margin:14px 0}\n.linha2{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:8px 0}\n.linha2 b{font-variant-numeric:tabular-nums}\n.botao{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--borda);background:var(--card2);color:var(--suave);font:600 13px system-ui;cursor:not-allowed}\n.aviso{font-size:12px;color:var(--suave);margin-top:6px}\n.recentes-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--borda)}\n.recentes-item:last-child{border:0}\n.recentes-item .n{font-size:14px;font-weight:600}\n.recentes-item .p{font-size:12px;color:var(--suave);margin-top:2px}\n.pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}\n.pill.Aprovado{color:var(--verde);background:rgba(21,128,61,.1);border:1px solid rgba(21,128,61,.3)}\n.pill.Cancelado{color:var(--vermelho);background:rgba(185,28,28,.08);border:1px solid rgba(185,28,28,.3)}\n.vazio{font-size:13px;color:var(--suave);padding:8px 0}\n.rodape{grid-column:1 / -1;font-size:12px;color:var(--suave);text-align:center}\n.periodos{grid-column:1 / -1;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}\n.periodos button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--borda);background:var(--card);color:var(--texto);font:600 13px system-ui;cursor:pointer}\n.periodos button.on{background:var(--ciano);color:var(--card);border-color:var(--ciano)}\n<\/style>\n<\/head>\n<body>\n<div class=\"wrap\">\n\n  <div class=\"topo\">\n    <div class=\"marca\">\n      <img class=\"logo\" alt=\"Crestorder\" style=\"object-fit:cover;padding:0;display:block\" src=\"data:image/jpeg;base64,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\"/>\n      <div>\n        <h1>My Sales Private<\/h1>\n        <div class=\"sub\">Crestorder<\/div>\n      <\/div>\n    <\/div>\n    <div class=\"direita\">\n      <div class=\"periodo\">Últimos 30 dias<\/div>\n      <div class=\"live off\" id=\"live\"><span class=\"ponto\"><\/span><span id=\"ligacao\">A ligar…<\/span><\/div>\n    <\/div>\n  <\/div>\n\n  <div class=\"periodos\">\n    <button data-p=\"hoje\">Hoje<\/button>\n    <button data-p=\"ontem\">Ontem<\/button>\n    <button data-p=\"7\">7 dias<\/button>\n    <button data-p=\"30\">30 dias<\/button>\n    <button data-p=\"90\">3 meses<\/button>\n  <\/div>\n  <div class=\"principal\">\n    <div class=\"cartao\">\n      <p class=\"manchete\" id=\"manchete\">A carregar os seus dados…<\/p>\n    <\/div>\n\n    <div class=\"metricas\">\n      <div class=\"metrica\"><div class=\"rot\">Ganhos<\/div><div class=\"val ciano\" id=\"ganhos\">0 MZN<\/div><div class=\"nota\">Aprovados menos cancelados<\/div><\/div>\n      <div class=\"metrica\"><div class=\"rot\">Aprovados<\/div><div class=\"val verde\" id=\"qtdAprovados\">0<\/div><div class=\"nota\" id=\"ticket\">&nbsp;<\/div><\/div>\n      <div class=\"metrica\"><div class=\"rot\">Cancelados<\/div><div class=\"val vermelho\" id=\"qtdCancelados\">0<\/div><div class=\"nota\" id=\"taxa\">&nbsp;<\/div><\/div>\n      <div class=\"metrica\"><div class=\"rot\">Total de pedidos<\/div><div class=\"val\" id=\"qtdTotal\">0<\/div><div class=\"nota\" id=\"contagem\">&nbsp;<\/div><\/div>\n    <\/div>\n\n    <div class=\"cartao\">\n      <div class=\"cabeca\"><h2>Ganhos por dia<\/h2><small>últimos 30 dias<\/small><\/div>\n      <svg id=\"grafico\" viewBox=\"0 0 760 240\" aria-label=\"Ganhos por dia\"><\/svg>\n      <div class=\"cabeca\" style=\"margin-top:12px\"><h2>Pedidos por dia<\/h2><small>quantidade<\/small><\/div>\n      <svg id=\"barras\" viewBox=\"0 0 760 70\" aria-label=\"Pedidos por dia\"><\/svg>\n    <\/div>\n  <\/div>\n\n  <div class=\"lateral\">\n    <div class=\"cartao tempo\">\n      <div class=\"rot\">Tempo real<\/div>\n      <div class=\"gigante\" id=\"p24\">0<\/div>\n      <div class=\"legenda\">pedidos nas últimas 24 horas<\/div>\n      <svg id=\"horas\" viewBox=\"0 0 300 70\" aria-label=\"Pedidos por hora\"><\/svg>\n      <div class=\"linha2\"><span>Ganhos em 24 h<\/span><b id=\"g24\">0 MZN<\/b><\/div>\n      <div class=\"separador\"><\/div>\n      <div class=\"rot\">Clientes agora<\/div>\n      <div class=\"gigante\" style=\"font-size:30px;color:var(--suave)\">—<\/div>\n      <div class=\"aviso\">Para ver quantos clientes estão no site neste momento, é preciso ligar o Firebase.<\/div>\n      <span class=\"botao\">Ver contagem ao vivo<\/span>\n    <\/div>\n\n    <div class=\"cartao\">\n      <div class=\"cabeca\"><h2>Pedidos recentes<\/h2><small id=\"contagem2\"><\/small><\/div>\n      <div id=\"lista\"><div class=\"vazio\">Ainda não há pedidos.<\/div><\/div>\n    <\/div>\n  <\/div>\n\n  <div class=\"rodape\" id=\"atualizado\"><\/div>\n<\/div>\n\n<script>\nconst CHAVE_ANT = 'mhc_painel_pedidos';\nconst DIA = 86400000, HORA = 3600000;\nlet pedidos = {};\nlet periodo = '30';\nconst ROTULOS = {hoje:'Hoje', ontem:'Ontem', '7':'Últimos 7 dias', '30':'Últimos 30 dias', '90':'Últimos 3 meses'};\n\nconst fmtMZN = n => String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ') + ' MZN';\nconst esc = s => String(s ?? '').replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nconst dataCurta = ts => new Date(ts).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit'});\nconst horaCurta = ts => new Date(ts).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});\nconst set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };\n\nfunction inicioHoje(){ const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); }\n\nfunction intervalo(){\n  const hoje = inicioHoje(), agora = Date.now();\n  if(periodo === 'hoje')  return {ini: hoje, fim: agora + 1, base: hoje, n: 24, passo: HORA};\n  if(periodo === 'ontem') return {ini: hoje - DIA, fim: hoje, base: hoje - DIA, n: 24, passo: HORA};\n  const dias = Number(periodo);\n  const base = hoje - (dias - 1) * DIA;\n  return {ini: base, fim: agora + 1, base, n: dias, passo: DIA};\n}\nfunction filtrados(){\n  const {ini, fim} = intervalo();\n  return Object.values(pedidos).filter(p => p.hora >= ini && p.hora < fim).sort((a,b) => b.hora - a.hora);\n}\n\nfunction lerDados(){\n  let db = {};\n  try{ db = JSON.parse(localStorage.getItem('mhc_db')) || {}; }catch(e){}\n  pedidos = {};\n  try{\n    const antigos = JSON.parse(localStorage.getItem(CHAVE_ANT)) || {};\n    Object.values(antigos).forEach(p => { pedidos[p.numero] = p; });\n  }catch(e){}\n  (db.pedidos || []).forEach(p => {\n    pedidos[p.numero] = {\n      numero: p.numero,\n      total: Number(p.total) || 0,\n      nome: (p.cliente && p.cliente.nome) || '',\n      estado: p.estado === 'Cancelado' ? 'Cancelado' : 'Aprovado',\n      hora: new Date(p.data).getTime() || Date.now()\n    };\n  });\n  desenhar();\n}\n\nfunction desenhar(){\n  const lista = filtrados();\n  const aprovados = lista.filter(p => p.estado === 'Aprovado');\n  const cancelados = lista.filter(p => p.estado === 'Cancelado');\n  const ganhos = aprovados.reduce((s,p) => s + p.total, 0);\n  set('ganhos', fmtMZN(ganhos));\n  set('qtdAprovados', aprovados.length);\n  set('qtdCancelados', cancelados.length);\n  set('qtdTotal', lista.length);\n  set('ticket', aprovados.length ? 'Ticket médio ' + fmtMZN(ganhos / aprovados.length) : '\\u00a0');\n  set('taxa', lista.length ? 'Cancelamento ' + Math.round(cancelados.length / lista.length * 100) + '%' : '\\u00a0');\n  set('contagem', ROTULOS[periodo]);\n  set('contagem2', lista.length ? lista.length + ' no período' : '');\n  const manchete = document.getElementById('manchete');\n  if(manchete){\n    manchete.innerHTML = aprovados.length\n      ? `Recebeu <b>${aprovados.length}<\/b> ${aprovados.length === 1 ? 'pedido aprovado' : 'pedidos aprovados'} · <b>${fmtMZN(ganhos)}<\/b> · ${ROTULOS[periodo].toLowerCase()}${cancelados.length ? `, com ${cancelados.length} ${cancelados.length === 1 ? 'cancelado' : 'cancelados'}` : ''}.`\n      : `Sem pedidos aprovados em ${ROTULOS[periodo].toLowerCase()}.`;\n  }\n  const lst = document.getElementById('lista');\n  if(lst){\n    lst.innerHTML = lista.length ? lista.slice(0,15).map(p => `\n      <div class=\"recentes-item\">\n        <div><div class=\"n\">${esc(p.numero)} · ${esc(p.nome) || '—'}<\/div>\n          <div class=\"p\">${p.total ? fmtMZN(p.total) : 'Sem valor'} · ${dataCurta(p.hora)} ${horaCurta(p.hora)}<\/div><\/div>\n        <span class=\"pill ${p.estado}\">${p.estado}<\/span>\n      <\/div>`).join('') : '<div class=\"vazio\">Sem pedidos neste período.<\/div>';\n  }\n  desenharGrafico(aprovados);\n  desenharBarras(lista);\n  desenharHoras();\n  document.querySelectorAll('.periodos button').forEach(b => b.classList.toggle('on', b.dataset.p === periodo));\n}\n\nfunction desenharGrafico(aprovados){\n  const svg = document.getElementById('grafico');\n  if(!svg) return;\n  const {base, n, passo} = intervalo();\n  const serie = Array.from({length:n}, (_,i) => {\n    const ini = base + i * passo, fim = ini + passo;\n    return {t: ini, v: aprovados.filter(p => p.hora >= ini && p.hora < fim).reduce((a,p) => a + p.total, 0)};\n  });\n  const max = Math.max(1, ...serie.map(s => s.v));\n  const W = 760, H = 240, padX = 14, baseY = H - 30, topo = 34;\n  const pts = serie.map((s,i) => [padX + i * (W - 2*padX) / Math.max(1, n-1), baseY - (s.v / max) * (baseY - topo)]);\n  const linha = pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');\n  const area = `${padX},${baseY} ${linha} ${W-padX},${baseY}`;\n  const grades = [0.25,0.5,0.75,1].map(f => {\n    const y = (baseY - f * (baseY - topo)).toFixed(1);\n    return `<line class=\"grade\" x1=\"${padX}\" x2=\"${W-padX}\" y1=\"${y}\" y2=\"${y}\"/>`;\n  }).join('');\n  const rotulo = ts => passo === HORA ? horaCurta(ts) : dataCurta(ts);\n  svg.innerHTML = `\n    <defs>\n      <linearGradient id=\"area\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#3D0C5E\" stop-opacity=\".30\"/><stop offset=\"1\" stop-color=\"#3D0C5E\" stop-opacity=\"0\"/>\n      <\/linearGradient>\n    <\/defs>\n    ${grades}\n    <polygon points=\"${area}\" fill=\"url(#area)\"/>\n    <polyline points=\"${linha}\" fill=\"none\" stroke=\"#3D0C5E\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n    ${n <= 31 ? pts.map((p,i) => serie[i].v ? `<circle cx=\"${p[0].toFixed(1)}\" cy=\"${p[1].toFixed(1)}\" r=\"3\" fill=\"#FFFBF2\" stroke=\"#3D0C5E\" stroke-width=\"2\"/>` : '').join('') : ''}\n    <text class=\"eixo\" x=\"${padX}\" y=\"${H-8}\">${rotulo(serie[0].t)}<\/text>\n    <text class=\"eixo\" x=\"${W-padX}\" y=\"${H-8}\" text-anchor=\"end\">${rotulo(serie[n-1].t)}<\/text>\n    <text class=\"eixo\" x=\"${padX}\" y=\"16\">Máximo do período: ${fmtMZN(max)}<\/text>`;\n}\n\nfunction desenharBarras(lista){\n  const svg = document.getElementById('barras');\n  if(!svg) return;\n  const {base, n, passo} = intervalo();\n  const cont = Array.from({length:n}, (_,i) => {\n    const ini = base + i * passo, fim = ini + passo;\n    return lista.filter(p => p.hora >= ini && p.hora < fim).length;\n  });\n  const max = Math.max(1, ...cont);\n  const W = 760, H = 70, gap = n > 40 ? 1 : 3, bw = (W - 28 - gap * (n - 1)) / n;\n  const fimTxt = passo === HORA ? horaCurta(base + (n - 1) * passo) : dataCurta(base + (n - 1) * passo);\n  svg.innerHTML = cont.map((c,i) => {\n    const h = Math.max(c ? 6 : 2, (c / max) * (H - 22));\n    const x = 14 + i * (bw + gap);\n    return `<rect x=\"${x.toFixed(1)}\" y=\"${(H-16-h).toFixed(1)}\" width=\"${bw.toFixed(1)}\" height=\"${h.toFixed(1)}\" rx=\"2\" fill=\"${c ? '#3D0C5E' : '#E3D9C4'}\"/>`;\n  }).join('') + `<text class=\"eixo\" x=\"14\" y=\"${H-2}\">${passo === HORA ? horaCurta(base) : dataCurta(base)}<\/text><text class=\"eixo\" x=\"${W-14}\" y=\"${H-2}\" text-anchor=\"end\">${fimTxt}<\/text>`;\n}\n\nfunction desenharHoras(){\n  const svg = document.getElementById('horas');\n  if(!svg) return;\n  const agora = Date.now();\n  const h24 = Object.values(pedidos).filter(p => agora - p.hora >= 0 && agora - p.hora < DIA);\n  set('p24', h24.length);\n  set('g24', fmtMZN(h24.filter(p => p.estado === 'Aprovado').reduce((s,p) => s + p.total, 0)));\n  const horas = Array.from({length:24}, () => 0);\n  h24.forEach(p => { horas[Math.min(23, Math.floor((DIA - (agora - p.hora)) / HORA))]++; });\n  const max = Math.max(1, ...horas);\n  const W = 300, H = 70, gap = 3, bw = (W - gap*23) / 24;\n  svg.innerHTML = horas.map((c,i) => {\n    const h = Math.max(c ? 6 : 2, (c / max) * (H - 14));\n    return `<rect x=\"${(i*(bw+gap)).toFixed(1)}\" y=\"${(H-h).toFixed(1)}\" width=\"${bw.toFixed(1)}\" height=\"${h.toFixed(1)}\" rx=\"2\" fill=\"${c ? '#3D0C5E' : '#E3D9C4'}\"/>`;\n  }).join('');\n}\n\nfunction estadoLigacao(on, texto){\n  const live = document.getElementById('live');\n  if(live) live.className = 'live' + (on ? '' : ' off');\n  set('ligacao', texto);\n}\n\ndocument.querySelector('.periodos').addEventListener('click', e => {\n  const b = e.target.closest('button[data-p]');\n  if(!b) return;\n  periodo = b.dataset.p;\n  desenhar();\n});\n\nestadoLigacao(true, 'Em tempo real');\nlerDados();\nsetInterval(lerDados, 3000);\nwindow.addEventListener('storage', lerDados);\n<\/script>\n<\/body>\n<\/html>\n";
+function listaVendas(){
+  abrirVendas();
+}
+function abrirVendas(){
+  $('#admConteudo').innerHTML = '<iframe id="vendasFrame" title="Vendas" style="width:100%;height:80vh;border:0;border-radius:16px"></iframe>';
+  $('#vendasFrame').srcdoc = VENDAS_HTML;
+}
+function telaPinVendas(primeiro){
+  $('#admConteudo').innerHTML = `<section class="box" style="max-width:420px;margin:0 auto">
+    <h2>${primeiro ? 'Criar PIN de vendas' : 'PIN de vendas'}</h2>
+    <p class="pequeno">${primeiro ? 'Escolha um PIN de 4 a 8 números. Esta área só abre com ele.' : 'Escreva o PIN de vendas para ver os números.'}</p>
+    <div class="campo" data-c="pin"><label>PIN</label><input type="password" inputmode="numeric" id="pin" autocomplete="off"><div class="erro"></div></div>
+    ${primeiro ? '<div class="campo" data-c="pin2"><label>Repita o PIN</label><input type="password" inputmode="numeric" id="pin2" autocomplete="off"><div class="erro"></div></div>' : ''}
+    <button class="btn" style="width:100%;margin-top:14px" data-act="${primeiro ? 'vendas-criar' : 'vendas-entrar'}">${primeiro ? 'Guardar PIN' : 'Entrar'}</button>
+  </section>`;
+}
+acoes['vendas-criar'] = async () => {
+  const a = $('#pin').value.trim(), b = $('#pin2').value.trim(), erros = {};
+  if(!/^\d{4,8}$/.test(a)) erros.pin = 'Use entre 4 e 8 números.';
+  if(a !== b) erros.pin2 = 'Os PINs não coincidem.';
+  mostrarErros(erros);
+  if(Object.keys(erros).length) return;
+  localStorage.setItem('mhc_vendas_pin', await sha(a));
+  sessionStorage.setItem('mhc_vendas_ok', '1');
+  abrirVendas();
+};
+acoes['vendas-entrar'] = async () => {
+  const agora = Date.now();
+  let t = JSON.parse(localStorage.getItem('mhc_vendas_tent') || '{"n":0,"ate":0}');
+  if(t.ate > agora){
+    return mostrarErros({pin: 'Bloqueado. Tente de novo em ' + Math.ceil((t.ate - agora) / 60000) + ' min.'});
+  }
+  if(await sha($('#pin').value.trim()) === localStorage.getItem('mhc_vendas_pin')){
+    localStorage.removeItem('mhc_vendas_tent');
+    sessionStorage.setItem('mhc_vendas_ok', '1');
+    return abrirVendas();
+  }
+  t.n++;
+  if(t.n >= 3){ t = {n:0, ate: agora + 15 * 60000}; }
+  localStorage.setItem('mhc_vendas_tent', JSON.stringify(t));
+  mostrarErros({pin: t.ate > agora ? 'Tentativas esgotadas. Aguarde 15 minutos.' : 'PIN incorreto.'});
+};
+function listaPedidos(){
+  const ps = db.pedidos;
+  const temCancelados = ps.some(p => p.estado === 'Cancelado');
+  $('#admConteudo').innerHTML = (temCancelados ? '<button class="btn perigo" style="width:100%;margin-bottom:12px" data-act="adm-apagar-cancelados">Eliminar todos os cancelados</button>' : '') + (ps.length ? ps.map(p => `
+  <section class="box" style="margin:0 0 12px">
+    <div class="flex" style="justify-content:space-between"><strong>${p.numero}</strong>
+      <span class="pequeno">${new Date(p.data).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})}</span></div>
+    <div style="margin:6px 0"><strong>${esc(p.cliente.nome)}</strong> · ${esc(p.cliente.telefone)}<br>
+      <span class="pequeno">${esc(p.cliente.local)}</span>
+      ${p.cliente.obs ? `<br><span class="pequeno">Obs.: ${esc(p.cliente.obs)}</span>` : ''}</div>
+    ${p.itens.map(i => `<div class="pequeno">${i.q}x ${esc(i.nome)}</div>`).join('')}
+    <div class="total" style="margin:8px 0"><span>Total</span><span>${fmt(p.total)}</span></div>
+    <label>Estado</label>
+    <select data-chg="estado" data-id="${p.numero}">
+      ${['Novo','Confirmado','Entregue','Cancelado'].map(s => `<option ${s===p.estado?'selected':''}>${s}</option>`).join('')}
+    </select>
+    <div class="flex" style="margin-top:10px">
+      <button class="btn sec peq" data-act="adm-copiar" data-id="${p.numero}">Copiar dados</button>
+      <button class="btn perigo peq" data-act="adm-apagar" data-id="${p.numero}">Eliminar</button>
+      <a class="btn peq" target="_blank" rel="noopener" href="https://wa.me/${intl(p.cliente.telefone)}">WhatsApp</a>
+      <a class="btn sec peq" href="tel:+${intl(p.cliente.telefone)}">Ligar</a>
+    </div>
+  </section>`).join('') : '<p class="pequeno">Ainda não há pedidos.</p>');
+}
+
+acoes['adm-apagar'] = b => confirmar('Eliminar o pedido ' + b.dataset.id + '? Não pode ser desfeito.', () => apagarPedidos(p => p.numero === b.dataset.id));
+acoes['adm-apagar-cancelados'] = () => confirmar('Eliminar todos os pedidos cancelados? Não pode ser desfeito.', () => apagarPedidos(p => p.estado === 'Cancelado'));
+function apagarPedidos(criterio){
+  db.pedidos = (db.pedidos || []).filter(p => !criterio(p));
+  try{
+    const antigos = JSON.parse(localStorage.getItem('mhc_painel_pedidos')) || {};
+    Object.keys(antigos).forEach(k => { if(criterio(antigos[k])) delete antigos[k]; });
+    localStorage.setItem('mhc_painel_pedidos', JSON.stringify(antigos));
+  }catch(e){}
+  salvar();
+  renderPainel();
+}
+acoes['adm-copiar'] = b => {
+  const p = db.pedidos.find(x => x.numero === b.dataset.id);
+  const ta = document.createElement('textarea');
+  ta.value = textoPedido(p); document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+  b.textContent = 'Copiado ✓';
+};
+
+function formSenha(){
+  $('#admConteudo').innerHTML = `<section class="box" style="margin-top:0"><h2>Alterar senha</h2>
+    <div class="campo" data-c="atual"><label>Senha atual</label><input type="password" id="s_atual"><div class="erro"></div></div>
+    <div class="campo" data-c="nova"><label>Nova senha (mín. 6 caracteres)</label><input type="password" id="s_nova"><div class="erro"></div></div>
+    <div class="campo" data-c="confirma"><label>Repita a nova senha</label><input type="password" id="s_conf"><div class="erro"></div></div>
+    <button class="btn" style="width:100%;margin-top:14px" data-act="adm-senha">Guardar nova senha</button></section>`;
+}
+acoes['adm-senha'] = async () => {
+  const atual = $('#s_atual').value, nova = $('#s_nova').value, conf = $('#s_conf').value, erros = {};
+  if(await sha(atual) !== localStorage.getItem(HASH_KEY)) erros.atual = 'Senha atual incorreta.';
+  if(nova.length < 6) erros.nova = 'Mínimo de 6 caracteres.';
+  if(nova !== conf) erros.confirma = 'As senhas não coincidem.';
+  mostrarErros(erros);
+  if(Object.keys(erros).length) return;
+  localStorage.setItem(HASH_KEY, await sha(nova));
+  $('#admConteudo').innerHTML = '<div class="msg">Senha alterada com sucesso.</div>';
+};
+
+let cliquesLogo = 0, tempoLogo = null;
+$('#logoM').addEventListener('click', () => {
+  cliquesLogo++;
+  clearTimeout(tempoLogo);
+  tempoLogo = setTimeout(() => cliquesLogo = 0, 1500);
+  if(cliquesLogo >= 3){
+    cliquesLogo = 0;
+    if(sessionStorage.getItem('mhc_adm') === '1'){ renderPainel(); listaVendas(); }
+    else renderAdmin();
+  }
+});
+
+
+/* ===== Pedidos recebidos por notificação (ficam no telemóvel do dono) ===== */
+function importarPush(){
+  return new Promise(resolve => {
+    const req = indexedDB.open('mhc_push', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('pedidos', {keyPath:'numero'});
+    req.onerror = () => resolve();
+    req.onsuccess = () => {
+      const tx = req.result.transaction('pedidos', 'readwrite');
+      const store = tx.objectStore('pedidos');
+      let lista = [];
+      const pega = store.getAll();
+      pega.onsuccess = () => { lista = pega.result || []; store.clear(); };
+      tx.oncomplete = () => {
+        if(!lista.length) return resolve();
+        let d = {};
+        try{ d = JSON.parse(localStorage.getItem('mhc_db')) || {}; }catch(e){}
+        d.produtos = d.produtos || SEMENTE;
+        d.pedidos = d.pedidos || [];
+        d.seq = d.seq || 0;
+        lista.forEach(p => { if(!d.pedidos.find(x => x.numero === p.numero)) d.pedidos.unshift(p); });
+        try{ localStorage.setItem('mhc_db', JSON.stringify(d)); }catch(e){}
+        db = d;
+        resolve();
+      };
+    };
+  });
+}
+importarPush();
+setInterval(importarPush, 3000);
+route();
+</script>
+</body>
+</html>
